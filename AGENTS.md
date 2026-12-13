@@ -1,5 +1,13 @@
 # packages/core — `@tfc/core`
 
+## Repository context
+
+This repository is mounted at `packages/core/` in the
+[tfc-plans composition](https://github.com/Jason1258t/tfc-plans).
+Read its [AGENTS.md](https://github.com/Jason1258t/tfc-plans/blob/main/AGENTS.md) for shared workflow and language rules.
+Run dependency installation and integration checks from that composition's root, never from this package.
+Commit package changes here first; after they reach this repository's `origin/main`, update the composition's gitlink.
+
 Shared core: formats and pure functions run by **both** the site (Vite) and Node (`scripts/`, MCP, `cli/`). First
 stage of splitting the repo (dev task #138, plan doc 23).
 
