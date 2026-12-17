@@ -8,6 +8,7 @@
     "./*": "./src/*.ts"
   },
   "dependencies": {
+    "@jason1258t/ftb-quests-toolkit": "0.1.0",
     "@jason1258t/mc-structure-tools": "0.1.0",
     "firestore-files": "^0.1.0"
   }
