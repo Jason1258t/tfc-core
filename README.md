@@ -9,16 +9,20 @@
 
 ## Установка
 
-Пакет `@tfc/core` не публикуется в публичный npm. Установка — из архива GitHub-релиза,
-собранного и проверенного CI для конкретного коммита:
+Пакет `@tfc/core` не публикуется в публичный npm. Установка — из архива GitHub-релиза:
 
 ```bash
-# SHA исходников, к которым привязан архив (см. раздел «Выпуск»)
-CORE_SHA=<полный-sha-коммита>
-npm install "https://github.com/Jason1258t/tfc-core/releases/download/v0.1.0/tfc-core-0.1.0.tgz#$CORE_SHA"
+npm install "https://github.com/Jason1258t/tfc-core/releases/download/v0.1.0/tfc-core-0.1.0.tgz"
 ```
 
-Архив закреплён за SHA: перед установкой сверьте SHA коммита релиза с ожидаемым.
+Перед установкой сверьте контрольную сумму архива с разделом «Выпуск» этого репозитория:
+
+```bash
+curl -fsSL -o tfc-core-0.1.0.tgz "https://github.com/Jason1258t/tfc-core/releases/download/v0.1.0/tfc-core-0.1.0.tgz"
+shasum -a 256 tfc-core-0.1.0.tgz   # ожидаемое значение — в разделе «Выпуск»
+```
+
+Архив релиза собран CI из точного коммита `main`; коммит указан в релизе.
 Формула манифеста не обещает корневой импорт `@tfc/core` — только подпути `@tfc/core/<модуль>`.
 
 Или из этого клона для разработки:
@@ -68,7 +72,7 @@ import { recipeView } from '@tfc/core/recipeView';
 Чтобы вернуться к прежнему выпуску, установите архив предыдущего релиза вместо текущего:
 
 ```bash
-npm install "https://github.com/Jason1258t/tfc-core/releases/download/<предыдущий-тег>/tfc-core-<версия>.tgz#<sha-предыдущего-коммита>"
+npm install "https://github.com/Jason1258t/tfc-core/releases/download/<предыдущий-тег>/tfc-core-<версия>.tgz"
 ```
 
 В composizione `tfc-plans` (пока используется подмодуль) откат — вернуть указатель подмодуля
@@ -88,9 +92,17 @@ npm install "https://github.com/Jason1258t/tfc-core/releases/download/<пред�
 
 ## Выпуск и проверка артефакта
 
-Выпуск — GitHub release с архивом `tfc-core-<версия>.tgz` (`npm pack`), привязанным к SHA исходников.
+Выпуск — GitHub release `v<версия>` с архивом `tfc-core-<версия>.tgz` (`npm pack`), собранным из точного
+коммита `main` (коммит указан в релизе). Подлинность архива проверяется по SHA256 — ожидаемое значение
+приводится в тексте релиза и в разделе «Установка».
+
 Артефакт проверяется CI в отдельном пустом проекте без tfc-plans (`.github/workflows/artifact.yml`):
 прямой Node ESM-импорт, TypeScript NodeNext без `skipLibCheck`, минимальная Vite-сборка — все по реальным подпутям.
+
+## Лицензия
+
+MIT — см. [LICENSE.txt](LICENSE.txt). Текст стандартный, без строки copyright: владелец подтверждает
+её отдельно перед первым внешним использованием.
 
 ## CI
 

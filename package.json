@@ -12,7 +12,8 @@
   "files": [
     "dist/",
     "README.md",
-    "AGENTS.md"
+    "AGENTS.md",
+    "LICENSE.txt"
   ],
   "scripts": {
     "build": "tsc",
@@ -30,8 +31,7 @@
     "core",
     "formats"
   ],
-  "author": "Jason1258t",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE.txt",
   "dependencies": {
     "@jason1258t/ftb-quests-toolkit": "0.1.0",
     "@jason1258t/mc-structure-tools": "0.1.0",
