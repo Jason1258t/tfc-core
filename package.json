@@ -1,15 +1,43 @@
 {
   "name": "@tfc/core",
-  "private": true,
   "version": "0.1.0",
   "description": "Общее ядро «TFC Studio»: форматы и чистые функции, которые запускают и сайт, и Node (скрипты, MCP, программа tfc)",
   "type": "module",
   "exports": {
-    "./*": "./src/*.ts"
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "default": "./dist/*.js"
+    }
   },
+  "files": [
+    "dist/",
+    "README.md",
+    "AGENTS.md",
+    "LICENSE.txt"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "check": "tsc --noEmit && npm run test",
+    "test": "node --experimental-strip-types --test",
+    "prepack": "npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Jason1258t/tfc-core.git"
+  },
+  "keywords": [
+    "tfc",
+    "minecraft",
+    "core",
+    "formats"
+  ],
+  "license": "SEE LICENSE IN LICENSE.txt",
   "dependencies": {
     "@jason1258t/ftb-quests-toolkit": "0.1.0",
     "@jason1258t/mc-structure-tools": "0.1.0",
     "firestore-files": "^0.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.0"
   }
 }

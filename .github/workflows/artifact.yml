@@ -1,0 +1,84 @@
+name: Artifact
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  artifact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run build
+      - run: npm run check
+      - name: npm pack
+        run: npm pack --pack-destination "$RUNNER_TEMP"
+      # Проверки артефакта: пустой проект без tfc-plans, только что собранный tarball.
+      - name: Node ESM
+        run: |
+          mkdir "$RUNNER_TEMP/consumer" && cd "$RUNNER_TEMP/consumer"
+          npm init -y >/dev/null && npm pkg set type=module
+          npm install "$RUNNER_TEMP/tfc-core-"*".tgz" --no-audit --no-fund
+          node --input-type=module -e "
+            const h = await import('@tfc/core/hash');
+            if (typeof h.fnv1a !== 'function') throw new Error('hash.fnv1a');
+            await import('@tfc/core/building/similar');
+            await import('@tfc/core/fileCloud');
+            await import('@tfc/core/contracts/items');
+          "
+      - name: TypeScript NodeNext без skipLibCheck
+        run: |
+          mkdir "$RUNNER_TEMP/tsc" && cd "$RUNNER_TEMP/tsc"
+          npm init -y >/dev/null && npm pkg set type=module
+          npm install typescript@5 --save-dev --no-audit --no-fund
+          npm install "$RUNNER_TEMP/tfc-core-"*".tgz" --no-audit --no-fund
+          cat > tsconfig.json <<'EOF'
+          {
+            "compilerOptions": {
+              "target": "ES2022",
+              "module": "NodeNext",
+              "moduleResolution": "NodeNext",
+              "strict": true,
+              "noEmit": true,
+              "skipLibCheck": false
+            },
+            "include": ["*.ts"]
+          }
+          EOF
+          cat > probe.ts <<'EOF'
+          import type { Item } from '@tfc/core/contracts/items';
+          import type { Item as I2 } from '@tfc/core/contracts/index';
+          import type { FileRecord } from '@tfc/core/fileCloud';
+          import { fnv1a } from '@tfc/core/hash';
+          const x: Item = { i: '', e: '', r: '', t: '', s: '' };
+          const z: I2 = x;
+          const r: FileRecord = { id: 'x' } as FileRecord;
+          console.log(x, z, r, fnv1a('a'));
+          EOF
+          npx tsc --noEmit -p tsconfig.json
+      - name: Vite build
+        run: |
+          mkdir "$RUNNER_TEMP/vite" && cd "$RUNNER_TEMP/vite"
+          npm init -y >/dev/null
+          npm install vite@6 typescript --no-audit --no-fund
+          npm install "$RUNNER_TEMP/tfc-core-"*".tgz" --no-audit --no-fund
+          mkdir src
+          cat > src/main.ts <<'EOF'
+          import { fnv1a, recipeHash } from '@tfc/core/hash';
+          import { rgbToLab } from '@tfc/core/building/color';
+          import { recipeRefs } from '@tfc/core/recipeRefs';
+          console.log(fnv1a('x'), recipeHash({}), rgbToLab, recipeRefs({}));
+          EOF
+          cat > index.html <<'EOF'
+          <!doctype html><html><body><script type="module" src="/src/main.ts"></script></body></html>
+          EOF
+          npx vite build
