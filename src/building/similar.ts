@@ -5,8 +5,8 @@
  * Оценка = 0,45 цвет (CIEDE2000) + 0,25 то же семейство (порода/древесина) + 0,15 общие теги + 0,15 похожая
  * пестрота. Кандидат без нужной роли формы (ступени для ската, плита для подоконника) не показывается.
  */
-import { deltaE, type Lab } from './color';
-import { familyOf, materialKey, type Has } from './families';
+import { deltaE, type Lab } from './color.js';
+import { familyOf, materialKey, type Has } from './families.js';
 
 /** Запись public/block-colors.json: [L, a, b, пестрота, целый куб 0/1] */
 export type ColorRow = [number, number, number, number, number];

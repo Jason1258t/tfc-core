@@ -4,7 +4,7 @@
  * Модуль общий для сайта и Node: erasable TS, без React, без DOM-only/Node-only API.
  */
 
-import type { FileRecord } from './fileAccess';
+import type { FileRecord } from './fileAccess.js';
 
 export type { FileRecord };
 
