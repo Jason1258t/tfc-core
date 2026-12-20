@@ -34,6 +34,8 @@ jobs:
             await import('@tfc/core/building/similar');
             await import('@tfc/core/fileCloud');
             await import('@tfc/core/contracts/items');
+            const { validatePackData } = await import('@tfc/core/packData');
+            if (validatePackData({items: [], recipes: [], tags: {tags: [], fluids: []}}).length) process.exit(1);
           "
       - name: TypeScript NodeNext без skipLibCheck
         run: |
