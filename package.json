@@ -1,6 +1,6 @@
 {
   "name": "@tfc/core",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Общее ядро «TFC Studio»: форматы и чистые функции, которые запускают и сайт, и Node (скрипты, MCP, программа tfc)",
   "type": "module",
   "exports": {
