@@ -16,14 +16,14 @@
 Пакет `@tfc/core` не публикуется в публичный npm. Установка — из архива GitHub-релиза:
 
 ```bash
-npm install "https://github.com/Jason1258t/tfc-core/releases/download/v0.1.0/tfc-core-0.1.0.tgz"
+npm install "https://github.com/Jason1258t/tfc-core/releases/download/v0.1.2/tfc-core-0.1.2.tgz"
 ```
 
 Перед установкой сверьте контрольную сумму архива с разделом «Выпуск» этого репозитория:
 
 ```bash
-curl -fsSL -o tfc-core-0.1.0.tgz "https://github.com/Jason1258t/tfc-core/releases/download/v0.1.0/tfc-core-0.1.0.tgz"
-shasum -a 256 tfc-core-0.1.0.tgz   # ожидаемое значение — в разделе «Выпуск»
+curl -fsSL -o tfc-core-0.1.2.tgz "https://github.com/Jason1258t/tfc-core/releases/download/v0.1.2/tfc-core-0.1.2.tgz"
+shasum -a 256 tfc-core-0.1.2.tgz   # ожидаемое значение — в GitHub-релизе v0.1.2
 ```
 
 Архив релиза собран CI из точного коммита `main`; коммит указан в релизе.
@@ -95,9 +95,9 @@ npm install "https://github.com/Jason1258t/tfc-core/releases/download/v0.1.0/tfc
 коммита `main` (коммит указан в релизе). Подлинность архива проверяется по SHA256 — ожидаемое значение
 приводится в тексте релиза и в разделе «Установка».
 
-Для `0.1.1` ожидаемые имена: тег `v0.1.1`, архив `tfc-core-0.1.1.tgz`.
-Архив включает подпуть `@tfc/core/packData` с чистой проверкой форматов данных сборки.
-До публикации `v0.1.1` инструкция установки выше указывает на существующий `v0.1.0`.
+Для `0.1.2` ожидаемые имена: тег `v0.1.2`, архив `tfc-core-0.1.2.tgz`.
+Архив сохраняет `@tfc/core/packData` и добавляет `@tfc/core/dev-refs` — канонический разбор ссылок и заголовков markdown трекера (договор doc:42).
+Сайт, MCP и сервер используют этот подпуть вместо `@tfc/pack-server/dev-refs`; существующие функции и типы сохранены.
 
 Артефакт проверяется CI в отдельном пустом проекте без tfc-plans (`.github/workflows/artifact.yml`):
 прямой Node ESM-импорт, TypeScript NodeNext без `skipLibCheck`, минимальная Vite-сборка — все по реальным подпутям.

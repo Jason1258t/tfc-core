@@ -34,6 +34,8 @@ jobs:
             await import('@tfc/core/building/similar');
             await import('@tfc/core/fileCloud');
             await import('@tfc/core/contracts/items');
+            const { parseRef, parseRefs, formatRef } = await import('@tfc/core/dev-refs');
+            if (formatRef(parseRef('175.3')) !== '#175.3' || parseRefs('doc:12, note:3').length !== 2) process.exit(1);
             const { validatePackData } = await import('@tfc/core/packData');
             if (validatePackData({items: [], recipes: [], tags: {tags: [], fluids: []}}).length) process.exit(1);
           "
@@ -61,6 +63,10 @@ jobs:
           import type { Item as I2 } from '@tfc/core/contracts/index';
           import type { FileRecord } from '@tfc/core/fileCloud';
           import { fnv1a } from '@tfc/core/hash';
+          import { parseRefs, docHeadings, matchSection, type DevRefFound, type DocHeading } from '@tfc/core/dev-refs';
+          const refs: DevRefFound[] = parseRefs('doc:3#heading');
+          const headings: DocHeading[] = docHeadings('# heading');
+          console.log(refs, matchSection(headings, 'heading')?.heading);
           const x: Item = { i: '', e: '', r: '', t: '', s: '' };
           const z: I2 = x;
           const r: FileRecord = { id: 'x' } as FileRecord;
@@ -78,6 +84,8 @@ jobs:
           import { fnv1a, recipeHash } from '@tfc/core/hash';
           import { rgbToLab } from '@tfc/core/building/color';
           import { recipeRefs } from '@tfc/core/recipeRefs';
+          import { parseRefs } from '@tfc/core/dev-refs';
+          console.log(parseRefs('doc:12'));
           console.log(fnv1a('x'), recipeHash({}), rgbToLab, recipeRefs({}));
           EOF
           cat > index.html <<'EOF'
